@@ -339,6 +339,255 @@
                 transition: none;
             }
         }
+
+        /* TV retrô: arte original preservada; o player ocupa somente a área verde da tela. */
+        #experiencias-audiovisuais {
+            background-image: url('fundo_tv.webp');
+            background-position: center;
+            background-size: cover;
+            background-repeat: no-repeat;
+        }
+        #experiencias-audiovisuais .tv-art-frame {
+            position: relative;
+            width: min(125vw, 1875px);
+            aspect-ratio: 16 / 9;
+            left: 50%;
+            transform: translateX(-50%);
+            margin: 0;
+        }
+        #experiencias-audiovisuais .tv-art-frame::before {
+            content: "";
+            position: absolute;
+            z-index: 0;
+            left: 18%;
+            bottom: .5%;
+            width: 64%;
+            height: 4%;
+            border-radius: 50%;
+            background: radial-gradient(ellipse at center, rgba(35,17,9,.48) 0%, rgba(35,17,9,.22) 42%, transparent 74%);
+            filter: blur(8px);
+            pointer-events: none;
+        }
+        #experiencias-audiovisuais .tv-art-image {
+            position: absolute;
+            z-index: 1;
+            inset: 0;
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            pointer-events: none;
+            user-select: none;
+        }
+        #experiencias-audiovisuais .tv-screen {
+            position: absolute;
+            z-index: 2;
+            left: 32.65%;
+            top: 17.45%;
+            width: 34.5%;
+            height: 33.8%;
+            overflow: hidden;
+            border-radius: 1.2% / 2.2%;
+            background: #07111a;
+            color: #f6ead4;
+            font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+            text-transform: none;
+            isolation: isolate;
+        }
+        #experiencias-audiovisuais .tv-menu {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            gap: 2.5%;
+            padding: 3.2% 3.5%;
+            background: radial-gradient(ellipse at top left, #203747 0%, #0b1721 72%);
+        }
+        #experiencias-audiovisuais .tv-menu[hidden],
+        #experiencias-audiovisuais #tv-video-player[hidden],
+        #experiencias-audiovisuais .tv-controls[hidden] { display: none !important; }
+        #experiencias-audiovisuais .tv-menu-heading {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 8px;
+            flex: 0 0 auto;
+            color: #f0c982;
+            font-size: clamp(7px, .75vw, 10px);
+            line-height: 1.2;
+            letter-spacing: .08em;
+        }
+        #experiencias-audiovisuais .tv-menu-heading strong {
+            color: #fff3dc;
+            font-size: 1.08em;
+            font-weight: 800;
+            letter-spacing: .02em;
+        }
+        #experiencias-audiovisuais .tv-track-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            grid-auto-rows: minmax(0, 1fr);
+            gap: 2.2% 2.5%;
+            min-height: 0;
+            flex: 1 1 auto;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(239, 196, 123, .65) rgba(255,255,255,.08);
+        }
+        #experiencias-audiovisuais .tv-track-button {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            min-width: 0;
+            min-height: 0;
+            padding: 3px 5px;
+            border: 1px solid rgba(242, 204, 143, .24);
+            border-radius: 3px;
+            background: rgba(255,255,255,.055);
+            color: #f6ead4;
+            text-align: left;
+            font-size: clamp(7px, .76vw, 10px);
+            line-height: 1.08;
+            font-weight: 650;
+            cursor: pointer;
+            transition: background .18s ease, border-color .18s ease, transform .18s ease;
+        }
+        #experiencias-audiovisuais .tv-track-button:hover,
+        #experiencias-audiovisuais .tv-track-button:focus-visible {
+            background: rgba(225, 171, 88, .24);
+            border-color: #e9bd78;
+            outline: none;
+        }
+        #experiencias-audiovisuais .tv-track-button:active { transform: scale(.985); }
+        #experiencias-audiovisuais .tv-track-number {
+            flex: 0 0 auto;
+            color: #edc17d;
+            font-size: .9em;
+            letter-spacing: .04em;
+        }
+        #experiencias-audiovisuais .tv-track-title {
+            display: -webkit-box;
+            min-width: 0;
+            overflow: hidden;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 2;
+        }
+        #experiencias-audiovisuais #tv-video-player {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            display: block;
+            width: 100%;
+            height: 100%;
+            border: 0;
+            background: #000;
+        }
+        #experiencias-audiovisuais .tv-controls {
+            position: absolute;
+            z-index: 3;
+            top: 0;
+            left: 0;
+            right: 0;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            min-height: 17%;
+            padding: 4px 5px;
+            background: linear-gradient(180deg, rgba(3,9,14,.92), rgba(3,9,14,.55), transparent);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .2s ease;
+        }
+        #experiencias-audiovisuais .tv-screen:hover .tv-controls,
+        #experiencias-audiovisuais .tv-screen:focus-within .tv-controls {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        #experiencias-audiovisuais .tv-control-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            min-height: 22px;
+            padding: 3px 6px;
+            border: 1px solid rgba(244, 210, 155, .55);
+            border-radius: 3px;
+            background: rgba(7, 17, 26, .88);
+            color: #fff0d2;
+            font-size: clamp(7px, .72vw, 10px);
+            font-weight: 750;
+            line-height: 1;
+            cursor: pointer;
+        }
+        #experiencias-audiovisuais .tv-control-button > span[aria-hidden="true"] {
+            color: #f1c47c;
+            font-size: 1.4em;
+            line-height: .8;
+        }
+        #experiencias-audiovisuais .tv-control-button:hover,
+        #experiencias-audiovisuais .tv-control-button:focus-visible {
+            outline: none;
+            background: #e9bd78;
+            color: #17212a;
+        }
+        #experiencias-audiovisuais .tv-control-button:hover > span[aria-hidden="true"] { color: #17212a; }
+        #experiencias-audiovisuais .tv-now-playing {
+            min-width: 0;
+            margin-left: auto;
+            overflow: hidden;
+            color: #fff0d2;
+            font-size: clamp(6px, .65vw, 9px);
+            font-weight: 700;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            text-shadow: 0 1px 4px #000;
+        }
+        @media (max-width: 767px) {
+            #experiencias-audiovisuais .tv-art-frame {
+                width: 165vw;
+                max-width: none;
+                left: auto;
+                transform: none;
+                margin-left: -32.5vw;
+            }
+            #experiencias-audiovisuais .tv-menu {
+                gap: 2%;
+                padding: 3% 3.2%;
+            }
+            #experiencias-audiovisuais .tv-menu-heading {
+                font-size: clamp(6px, 1.55vw, 8px);
+                gap: 4px;
+            }
+            #experiencias-audiovisuais .tv-track-grid { gap: 2% 2%; }
+            #experiencias-audiovisuais .tv-track-button {
+                gap: 3px;
+                padding: 2px 3px;
+                font-size: clamp(6px, 1.55vw, 8px);
+                border-radius: 2px;
+            }
+            #experiencias-audiovisuais .tv-controls {
+                opacity: 1;
+                pointer-events: auto;
+                min-height: 20%;
+                gap: 3px;
+                padding: 2px 3px;
+                background: linear-gradient(180deg, rgba(3,9,14,.96), rgba(3,9,14,.62), transparent);
+            }
+            #experiencias-audiovisuais .tv-control-button {
+                min-height: 17px;
+                padding: 2px 4px;
+                gap: 2px;
+                font-size: clamp(6px, 1.45vw, 8px);
+            }
+            #experiencias-audiovisuais .tv-control-word { display: none; }
+            #experiencias-audiovisuais .tv-now-playing { font-size: clamp(6px, 1.35vw, 7px); max-width: 35%; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            #experiencias-audiovisuais .tv-track-button,
+            #experiencias-audiovisuais .tv-controls { transition: none; }
+        }
     </style>
 <!-- souvenirs: estilos isolados da nova seção -->
 <style id="sv-inline-css">
@@ -653,14 +902,17 @@
 
             <!-- EP BÔNUS: PERCOLADOS -->
             <div class="mt-14 sm:mt-20 pt-10 sm:pt-12 border-t border-[#1D2A33]/20">
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center max-w-5xl mx-auto">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start max-w-5xl mx-auto">
                     <div class="space-y-4 text-[#1D2A33]">
                         <div class="inline-flex items-center gap-3 mb-1">
                             <span class="h-[1px] w-8 bg-[#1D2A33]/60"></span>
                             <span class="text-xs tracking-[0.25em] text-[#1D2A33]/90 font-medium">ep bônus</span>
                         </div>
                         <h3 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-tight">percolados</h3>
-                        <p class="text-base sm:text-lg text-[#1D2A33]/90 font-medium leading-relaxed">percolado: chorume, líquido resultante quando a própria umidade do lixo escorre, dissolvendo compostos orgânicos e inorgânicos. <strong>aqui, uma homenagem a todos que, depois de passarem pelo filtro do tempo e da convivência, revelaram sua verdadeira (de)composição.</strong></p>
+                        <p class="text-base sm:text-lg text-[#1D2A33]/90 font-medium leading-relaxed">percolado: chorume, líquido resultante quando a própria umidade do lixo escorre. aqui, uma homenagem a todos que revelaram sua verdadeira (de)composição.</p>
+                        <div id="mais-cancoes" class="w-full mt-7 relative shadow-[0_16px_38px_-14px_rgba(13,25,39,0.5)] rounded-[12px] overflow-hidden bg-[#1D2A33]">
+                            <iframe data-testid="embed-iframe" title="mais canções | playlist no spotify" style="border-radius:12px;display:block;" src="https://open.spotify.com/embed/playlist/4Sofc8lcN5ConZTkAySDR4?utm_source=generator&amp;si=68234d1089484992" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+                        </div>
                     </div>
                     <div class="w-full relative shadow-[0_20px_50px_-12px_rgba(13,25,39,0.6)] rounded-[12px] overflow-hidden bg-[#1D2A33]">
                         <iframe data-testid="embed-iframe" title="percolados | ep bônus no spotify" style="border-radius:12px;display:block;" src="https://open.spotify.com/embed/album/1P3d7YBSbLNi61f7OMe1Iw?utm_source=generator&amp;si=1f6005d9db854913" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
@@ -670,32 +922,45 @@
         </div>
     </section>
 
-    <!-- SEÇÃO: MAIS CANÇÕES (COM FUNDO 15.webp) -->
-    <section id="mais-cancoes" class="relative bg-cover bg-center py-16 px-5 border-t border-white/10" style="background-image: url('https://raw.githubusercontent.com/dellsoares/disco/80690ce3d7dfb4e0c9dce76147d6ae1347365ec6/15.webp');">
-        <div class="absolute inset-0 bg-[#0D1927]/50 pointer-events-none z-0"></div>
-        <div class="relative z-10 max-w-4xl mx-auto">
-            <div class="text-center mb-10">
-                <span class="text-xs tracking-[0.3em] text-amber-400 font-medium uppercase">reprodutor</span>
-                <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">mais canções</h2>
-            </div>
+    <!-- SEÇÃO: DÊ O PLAY — EXPERIÊNCIAS AUDIOVISUAIS -->
+    <section id="experiencias-audiovisuais" class="relative border-t border-white/15 overflow-hidden" aria-labelledby="tv-section-title">
+        <div class="relative z-10 max-w-[1600px] mx-auto pt-12 sm:pt-16 pb-5 sm:pb-10">
+            <header class="text-center mb-1 sm:mb-2 px-4 sm:px-6">
+                <span class="block text-xs sm:text-sm tracking-[0.32em] font-semibold text-white/90 mb-2">dê o play</span>
+                <h2 id="tv-section-title" class="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white leading-tight">experiências audiovisuais</h2>
+            </header>
 
-            <div class="mt-6 flex justify-center">
-                <div class="w-full max-w-xl">
-                    <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/playlist/4Sofc8lcN5ConZTkAySDR4?utm_source=generator&amp;si=68234d1089484992" width="100%" height="152" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            <div class="tv-art-frame" aria-label="televisão retrô com programação de videoclipes">
+                <img class="tv-art-image" src="Gemini_Generated_Image_6dd2b9219165d8f9.webp" alt="televisão retrô sobre um móvel de madeira, com consoles e objetos decorativos" width="2048" height="1152" loading="lazy" decoding="async">
+
+                <div id="tv-screen" class="tv-screen" aria-label="tela da televisão">
+                    <div id="tv-menu" class="tv-menu">
+                        <div class="tv-menu-heading">
+                            <span>programação • 9 videoclipes</span>
+                            <strong>escolha o que assistir</strong>
+                        </div>
+                        <div class="tv-track-grid" role="list" aria-label="videoclipes disponíveis">
+                            <button type="button" class="tv-track-button" data-tv-index="0"><span class="tv-track-number">01</span><span class="tv-track-title">Um retalho, um remendo, um recorte</span></button>
+                            <button type="button" class="tv-track-button" data-tv-index="1"><span class="tv-track-number">02</span><span class="tv-track-title">A vida sob a ótica de John</span></button>
+                            <button type="button" class="tv-track-button" data-tv-index="2"><span class="tv-track-number">03</span><span class="tv-track-title">Nem horizonte, nem belo</span></button>
+                            <button type="button" class="tv-track-button" data-tv-index="3"><span class="tv-track-number">04</span><span class="tv-track-title">Atendendo a pedidos</span></button>
+                            <button type="button" class="tv-track-button" data-tv-index="4"><span class="tv-track-number">05</span><span class="tv-track-title">Pra quando formos gatos</span></button>
+                            <button type="button" class="tv-track-button" data-tv-index="5"><span class="tv-track-number">06</span><span class="tv-track-title">Por uma folha</span></button>
+                            <button type="button" class="tv-track-button" data-tv-index="6"><span class="tv-track-number">07</span><span class="tv-track-title">Errado e cafona</span></button>
+                            <button type="button" class="tv-track-button" data-tv-index="7"><span class="tv-track-number">08</span><span class="tv-track-title">Uma grande mentira</span></button>
+                            <button type="button" class="tv-track-button" data-tv-index="8"><span class="tv-track-number">09</span><span class="tv-track-title">O pouco do pouco</span></button>
+                        </div>
+                    </div>
+
+                    <iframe id="tv-video-player" title="videoclipe selecionado" src="about:blank" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy" hidden></iframe>
+
+                    <div id="tv-controls" class="tv-controls" hidden>
+                        <button id="tv-previous" type="button" class="tv-control-button" aria-label="reproduzir videoclipe anterior" title="anterior"><span aria-hidden="true">‹</span><span class="tv-control-word">anterior</span></button>
+                        <button id="tv-show-menu" type="button" class="tv-control-button tv-menu-control" aria-label="voltar à programação" title="programação"><span aria-hidden="true">☷</span><span class="tv-control-word">programação</span></button>
+                        <button id="tv-next" type="button" class="tv-control-button" aria-label="reproduzir próximo videoclipe" title="próximo"><span class="tv-control-word">próximo</span><span aria-hidden="true">›</span></button>
+                        <span id="tv-now-playing" class="tv-now-playing" aria-live="polite"></span>
+                    </div>
                 </div>
-            </div>
-
-            <!-- Playlist do YouTube com capa personalizada -->
-            <div class="mt-10 max-w-xl mx-auto aspect-video rounded-lg overflow-hidden border border-white/20 shadow-2xl bg-[#070E17] relative">
-                <button type="button" aria-label="reproduzir playlist de videoclipes oficiais no YouTube" onclick="const player = document.getElementById('mais-cancoes-youtube-player'); player.classList.remove('hidden'); player.src = player.dataset.src; this.classList.add('hidden');" class="absolute inset-0 w-full h-full cursor-pointer group" style="padding:0; border:0; background:transparent;">
-                    <img src="https://raw.githubusercontent.com/dellsoares/disco/51d70af87633a3ab4f9d045662a24124b206d3c3/Videoclipes%20Oficiais%20na%20TV%20Vintage.png" alt="capa da playlist de videoclipes oficiais" class="w-full h-full object-cover object-center" loading="lazy">
-                    <span class="absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-black/35 transition-colors">
-                        <span class="w-16 h-16 rounded-full bg-[#0D1927]/85 border border-white/50 flex items-center justify-center text-white group-hover:bg-amber-400 group-hover:text-[#0D1927] transition-colors shadow-xl" aria-hidden="true">
-                            <svg class="w-7 h-7 ml-1 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>
-                        </span>
-                    </span>
-                </button>
-                <iframe id="mais-cancoes-youtube-player" width="100%" height="100%" data-src="https://www.youtube.com/embed/videoseries?list=PLOnAFP3gZzKE&amp;si=iZQVn5ZgvO6Ou-T-&amp;autoplay=1" title="YouTube playlist player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen="" class="hidden w-full h-full"></iframe>
             </div>
         </div>
     </section>
@@ -1398,7 +1663,7 @@
                     <li class="tl-done"><span class="tl-date">01/11</span><span class="tl-dot" aria-hidden="true">✓</span><span class="tl-label">ep junhos<small>no ar</small></span></li>
                     <li class="tl-gap"><span class="tl-date">&nbsp;</span><span class="tl-dot" aria-hidden="true"></span><span class="tl-label">uns clipes aí</span></li>
                     <li class="tl-done"><span class="tl-date">14/11</span><span class="tl-dot" aria-hidden="true">✓</span><span class="tl-label">ep rodas-gigantes<small>no ar</small></span></li>
-                    <li class="tl-gap"><span class="tl-date">&nbsp;</span><span class="tl-dot" aria-hidden="true"></span><span class="tl-label">surpresas pra manu e outros</span></li>
+                    <li class="tl-gap"><span class="tl-date">&nbsp;</span><span class="tl-dot" aria-hidden="true"></span><span class="tl-label">Outros trens</span></li>
                     <li><span class="tl-date">7 a 14/01</span><span class="tl-dot" aria-hidden="true"></span><span class="tl-label">faixas do ep um retalho</span></li>
                     <li><span class="tl-date">15 a 21/01</span><span class="tl-dot" aria-hidden="true"></span><span class="tl-label">faixas do ep um remendo</span></li>
                     <li><span class="tl-date">21 a 29/01</span><span class="tl-dot" aria-hidden="true"></span><span class="tl-label">faixas do ep um recorte</span></li>
@@ -2385,6 +2650,62 @@
             card.setAttribute('aria-pressed', String(flipped));
         });
     });
+})();
+</script>
+
+
+<script id="tv-experiencias-actions">
+(() => {
+    'use strict';
+    const screen = document.getElementById('tv-screen');
+    const menu = document.getElementById('tv-menu');
+    const player = document.getElementById('tv-video-player');
+    const controls = document.getElementById('tv-controls');
+    const nowPlaying = document.getElementById('tv-now-playing');
+    if (!screen || !menu || !player || !controls) return;
+
+    const clips = [
+        { title: 'Um retalho, um remendo, um recorte', id: 'nA0uID5hvMs' },
+        { title: 'A vida sob a ótica de John', id: 'ZitBAENjwSc', start: 2 },
+        { title: 'Nem horizonte, nem belo', id: '-QlCL9EU7i0', start: 1 },
+        { title: 'Atendendo a pedidos', id: 'oQgpiMjTxQU' },
+        { title: 'Pra quando formos gatos', id: 'dhZtRUqvtVQ', start: 1 },
+        { title: 'Por uma folha', id: '__urspr6HIM', start: 1 },
+        { title: 'Errado e cafona', id: 'zlg9XLGCvK8' },
+        { title: 'Uma grande mentira', id: 'GAfEcIlZPjU', start: 3 },
+        { title: 'O pouco do pouco', id: 'HR1sHTetX-g' }
+    ];
+    let currentIndex = 0;
+
+    function play(index) {
+        currentIndex = (index + clips.length) % clips.length;
+        const clip = clips[currentIndex];
+        player.src = 'https://www.youtube.com/embed/' + encodeURIComponent(clip.id) + '?autoplay=1&controls=1&rel=0&playsinline=1' + (clip.start ? '&start=' + clip.start : '');
+        player.title = clip.title;
+        player.hidden = false;
+        menu.hidden = true;
+        controls.hidden = false;
+        screen.classList.add('is-playing');
+        if (nowPlaying) nowPlaying.textContent = clip.title;
+        document.querySelectorAll('#experiencias-audiovisuais .tv-track-button').forEach((button, i) => {
+            button.setAttribute('aria-pressed', String(i === currentIndex));
+        });
+    }
+
+    function showMenu() {
+        player.src = 'about:blank';
+        player.hidden = true;
+        menu.hidden = false;
+        controls.hidden = true;
+        screen.classList.remove('is-playing');
+    }
+
+    menu.querySelectorAll('[data-tv-index]').forEach(button => {
+        button.addEventListener('click', () => play(Number(button.dataset.tvIndex)));
+    });
+    document.getElementById('tv-previous')?.addEventListener('click', () => play(currentIndex - 1));
+    document.getElementById('tv-next')?.addEventListener('click', () => play(currentIndex + 1));
+    document.getElementById('tv-show-menu')?.addEventListener('click', showMenu);
 })();
 </script>
 
